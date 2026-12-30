@@ -46,7 +46,7 @@ Analysis rows: 8,565 vendor-brand records left after removing rows with zero or 
 ![Low sales, high margin brands](screenshots/low_sales_high_margin_brands.png)
 ![Top 10 vendor purchase share](screenshots/top10_vendor_purchase_share.png)
 ![Profit margin confidence intervals](screenshots/profit_margin_confidence_intervals.png)
-
+![Power BI dashboard](screenshots/dashboard.png)
 ## Limitations
 - The order-size comparison averages unit price across different products, so cheap, fast-selling items and expensive items are mixed. It shows a pattern, not proof that bulk buying alone lowers cost.
 - Records with losses or no sales were removed before most analyses, so the findings describe profitable, sold items only.
