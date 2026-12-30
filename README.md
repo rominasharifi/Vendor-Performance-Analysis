@@ -22,16 +22,16 @@ Four source tables loaded from CSV files into a SQLite database:
 | vendor_invoice | 5,543 |
 
 The begin and end inventory tables were reviewed and left out, because they describe year-start and year-end stock rather than vendor behavior.
-The raw CSV files and the database are not in this repository because of their size. `data/vendor_sales_summary.csv` is the cleaned summary table the analysis uses.
+The raw CSV files and the database are not in this repository because of their size. `vendor_sales_summary.csv` is the cleaned summary table the analysis uses.
 
 ## How it works
-1. `scripts/ingestion_db.py` loads each CSV into SQLite, using the file name as the table name, with logging.
-2. `scripts/get_vendor_summary.py` joins purchases, prices, sales, and freight with CTEs into one row per vendor and brand (10,692 rows), cleans it (data types, missing values, extra spaces), and adds gross profit, profit margin, stock turnover, and sales-to-purchase ratio.
-3. `notebooks/Exploratory_Data_Analysis.ipynb` explores each table and builds the summary query.
-4. `notebooks/Vendor_Performance_Analysis.ipynb` runs the analysis below.
-5. `dashboard/vendor_performance.pbix` is the Power BI dashboard. `report/Vendor_Performance_Report.pdf` is the written report.
+1. `ingestion_db.py` loads each CSV into SQLite, using the file name as the table name, with logging.
+2. `get_vendor_summary.py` joins purchases, prices, sales, and freight with CTEs into one row per vendor and brand (10,692 rows), cleans it (data types, missing values, extra spaces), and adds gross profit, profit margin, stock turnover, and sales-to-purchase ratio.
+3. `Exploratory_Data_Analysis.ipynb` explores each table and builds the summary query.
+4. `Vendor_Performance_Analysis.ipynb` runs the analysis below.
+5. `vendor_performance.pbix` is the Power BI dashboard. `Vendor_Performance_Report.pdf` is the written report.
 
-To rerun the pipeline, put the CSV files in a `data/` folder, create a `logs/` folder, and run the two scripts in order.
+To rerun the pipeline, put the raw CSV files in a `data/` folder, create a `logs/` folder, and run the two scripts in order.
 
 ## Key findings
 Analysis rows: 8,565 vendor-brand records left after removing rows with zero or negative gross profit, zero or negative margin, or no sales.
@@ -43,10 +43,10 @@ Analysis rows: 8,565 vendor-brand records left after removing rows with zero or 
 - **Order size and unit cost:** the average unit purchase price was $39.06 in the smallest third of orders and $10.78 in the largest third.
 
 ## Visuals
-![Low sales, high margin brands](screenshots/low_sales_high_margin_brands.png)
-![Top 10 vendor purchase share](screenshots/top10_vendor_purchase_share.png)
-![Profit margin confidence intervals](screenshots/profit_margin_confidence_intervals.png)
-![Power BI dashboard](screenshots/dashboard.png)
+![Low sales, high margin brands](low_sales_high_margin_brands.png)
+![Top 10 vendor purchase share](top10_vendor_purchase_share.png)
+![Profit margin confidence intervals](profit_margin_confidence_intervals.png)
+
 ## Limitations
 - The order-size comparison averages unit price across different products, so cheap, fast-selling items and expensive items are mixed. It shows a pattern, not proof that bulk buying alone lowers cost.
 - Records with losses or no sales were removed before most analyses, so the findings describe profitable, sold items only.
@@ -58,3 +58,4 @@ Review pricing for low-sales, high-margin brands; reduce reliance on a few vendo
 
 ## Author
 Romina Sharifi | [LinkedIn](https://www.linkedin.com/in/romina-sharifi) | [Portfolio](https://rominasharifi.github.io)
+
